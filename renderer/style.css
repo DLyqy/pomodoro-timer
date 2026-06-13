@@ -1,0 +1,244 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --focus-red: #e53935;
+  --focus-red-light: #ff6b6b;
+  --break-green: #43a047;
+  --break-green-light: #66bb6a;
+  --text-primary: #e8e8e8;
+  --text-secondary: #999;
+  --text-muted: #666;
+  --ring-size: 260px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 40px;
+}
+
+/* ===== Mode Label ===== */
+.mode-label {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--focus-red-light);
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.mode-label.break {
+  color: var(--break-green-light);
+}
+
+/* ===== Circular Progress Ring ===== */
+.ring-container {
+  position: relative;
+  width: var(--ring-size);
+  height: var(--ring-size);
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 0 12px rgba(229, 57, 53, 0.3));
+  transition: filter 0.4s ease;
+}
+
+.progress-ring.break {
+  filter: drop-shadow(0 0 12px rgba(67, 160, 71, 0.3));
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--focus-red);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 565.49;  /* 2 * PI * 90 */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s linear, stroke 0.4s ease;
+}
+
+.ring-progress.break {
+  stroke: var(--break-green);
+}
+
+/* ===== Time Display ===== */
+.time-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 52px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+}
+
+/* ===== Controls ===== */
+.controls {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  letter-spacing: 1px;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--focus-red);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(229, 57, 53, 0.35);
+}
+
+.btn-primary:hover {
+  background: #ef5350;
+  box-shadow: 0 6px 20px rgba(229, 57, 53, 0.5);
+}
+
+.btn-primary.running {
+  background: #ff9800;
+  box-shadow: 0 4px 15px rgba(255, 152, 0, 0.35);
+}
+
+.btn-primary.running:hover {
+  background: #ffa726;
+  box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--text-muted);
+}
+
+.btn-secondary:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+/* ===== Session Dots ===== */
+.session-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.dot.filled {
+  background: var(--focus-red);
+  border-color: var(--focus-red);
+  box-shadow: 0 0 8px rgba(229, 57, 53, 0.5);
+}
+
+/* ===== Bottom Bar ===== */
+.bottom-bar {
+  margin-top: 5px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.toggle-label:hover {
+  color: var(--text-secondary);
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: var(--focus-red);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.toggle-text {
+  letter-spacing: 1px;
+}
+
+/* ===== Notification Overlay (in-app) ===== */
+.notification-toast {
+  position: fixed;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  z-index: 100;
+  transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.notification-toast.show {
+  top: 20px;
+}
+
+.notification-toast.break {
+  border-left: 3px solid var(--break-green);
+}
+
+.notification-toast.focus {
+  border-left: 3px solid var(--focus-red);
+}

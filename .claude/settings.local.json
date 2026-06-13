@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(taskkill //F //IM electron.exe)",
+      "Bash(taskkill //F //IM \"electron.exe\")",
+      "Bash(rm -rf D:/first-cc/node_modules/electron)"
+    ]
+  }
+}
